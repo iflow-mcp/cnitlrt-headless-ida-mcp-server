@@ -37,6 +37,8 @@ class ConvertedNumber(TypedDict):
 
 class IDA():
     def __init__(self, binary_path: Annotated[str, "Path to the binary file"]):
+        if not IDA_PATH:
+            raise ValueError("IDA_PATH environment variable is required. Please set IDA_PATH to your IDA Pro idat executable.")
         self.headlessida = HeadlessIda(IDA_PATH,binary_path)
         self.idaapi = self.headlessida.import_module("idaapi")
         self.idautils = self.headlessida.import_module("idautils")
